@@ -1,0 +1,40 @@
+{
+  "request": "Engineer, Texas",
+  "pauses": [
+    {
+      "type": "clarify",
+      "questions": [
+        "Which kind of engineer: software, civil, mechanical or electrical?"
+      ],
+      "answers": [
+        "Software"
+      ]
+    },
+    {
+      "type": "clarify",
+      "questions": [
+        "Which city or region in Texas: Austin, Dallas, Houston, or the whole state?"
+      ],
+      "answers": [
+        "Austin"
+      ]
+    },
+    {
+      "type": "review_plan",
+      "plan": {
+        "title_variants": [
+          "Software Engineer",
+          "Software Developer"
+        ],
+        "location": "Austin, TX",
+        "country_code": "us",
+        "max_days_old": 30,
+        "target_postings": 150,
+        "rationale": "Software Engineer and Software Developer are the most common interchangeable titles for this role in the active Austin tech market."
+      },
+      "reply": {
+        "action": "approve"
+      }
+    }
+  ]
+}

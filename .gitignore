@@ -1,0 +1,14 @@
+# secrets
+.env
+.streamlit/secrets.toml
+
+# local state
+.venv/
+.data/
+runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# never commit the assessment document
+*.pdf

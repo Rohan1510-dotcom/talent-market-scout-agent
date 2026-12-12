@@ -1,0 +1,272 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin, Texas",
+  "country_code": "us",
+  "generated_at": "2026-12-12 08:46 UTC",
+  "summary": "The Austin talent market for Software Engineers features 51 relevant postings across 38 distinct employers, with 28 postings appearing in the last 7 days. Salaries have a median of USD 165,625 for the 27 percent of roles that disclose pay. Java and Python lead the required technical skill stack.",
+  "insights": [
+    {
+      "statement": "Demand is spread across 38 employers with 51 relevant postings, led by Charles Schwab with 7 postings.",
+      "confidence": "High",
+      "postings_count": 51,
+      "fact_ids": [
+        "volume.relevant",
+        "employers.top"
+      ]
+    },
+    {
+      "statement": "Posting velocity is active, with 28 of 51 relevant postings (55 percent) published in the last 7 days and a median age of 5.4 days.",
+      "confidence": "High",
+      "postings_count": 51,
+      "fact_ids": [
+        "recency.last_7_days"
+      ]
+    },
+    {
+      "statement": "Annual pay ranges from a middle 50 percent of USD 137,538 to USD 194,250, with a median of USD 165,625 across 14 disclosing postings.",
+      "confidence": "Medium",
+      "postings_count": 14,
+      "fact_ids": [
+        "salary.range",
+        "salary.disclosure"
+      ]
+    },
+    {
+      "statement": "As an early signal, work mode data from 23 postings indicates onsite presence at 61 percent, hybrid at 22 percent, and remote at 17 percent.",
+      "confidence": "Medium",
+      "postings_count": 23,
+      "fact_ids": [
+        "work_mode.mix"
+      ]
+    },
+    {
+      "statement": "Java is the most prominent technical requirement, appearing in 21 of 51 postings (41 percent).",
+      "confidence": "Medium",
+      "postings_count": 21,
+      "fact_ids": [
+        "skill.java"
+      ]
+    },
+    {
+      "statement": "As a limited data signal, Python is requested in 13 of 51 postings (25 percent).",
+      "confidence": "Medium",
+      "postings_count": 13,
+      "fact_ids": [
+        "skill.python"
+      ]
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "annual",
+      "p25": 137538.0,
+      "median": 165625.0,
+      "p75": 194250.0,
+      "based_on_postings": 14
+    },
+    "salary_note": "Advertise USD 137,538-194,250 (middle 50% of 14 disclosed salaries); go above the median USD 165,625 to stand out.",
+    "top_skills": [
+      {
+        "skill": "Java",
+        "postings": 21,
+        "share": 0.412
+      },
+      {
+        "skill": "Python",
+        "postings": 13,
+        "share": 0.255
+      },
+      {
+        "skill": "PostgreSQL",
+        "postings": 9,
+        "share": 0.176
+      },
+      {
+        "skill": "Kafka",
+        "postings": 7,
+        "share": 0.137
+      },
+      {
+        "skill": "AWS",
+        "postings": 7,
+        "share": 0.137
+      },
+      {
+        "skill": "Linux",
+        "postings": 6,
+        "share": 0.118
+      }
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "51 postings from 38 distinct employers with 28 posted in the last 7 days and a median salary of USD 165,625 create a competitive environment for talent."
+  },
+  "facts": [
+    {
+      "id": "volume.relevant",
+      "statement": "51 of 52 analysed postings are relevant to the role (across 38 employers).",
+      "n": 51,
+      "confidence": "High"
+    },
+    {
+      "id": "recency.last_7_days",
+      "statement": "28 of 51 relevant postings (55%) were posted in the last 7 days; median posting age is 5.4 days.",
+      "n": 51,
+      "confidence": "High"
+    },
+    {
+      "id": "employers.top",
+      "statement": "Top hiring employers: Charles Schwab (7), Procore (3), eBay (3), Elastic (2), CAPPS (2). The top 5 account for 33% of relevant postings; 38 distinct employers overall.",
+      "n": 51,
+      "confidence": "High"
+    },
+    {
+      "id": "titles.common",
+      "statement": "Most common advertised titles: Senior Software Engineer (5), Software Engineer (3), Staff Software Engineer (3), Software Development Engineer II (2).",
+      "n": 51,
+      "confidence": "High"
+    },
+    {
+      "id": "work_mode.mix",
+      "statement": "Of 23 postings that state a work mode: onsite 61%, hybrid 22%, remote 17%.",
+      "n": 23,
+      "confidence": "Medium"
+    },
+    {
+      "id": "salary.disclosure",
+      "statement": "14 of 51 relevant postings (27%) disclose a usable salary (0 from the API's salary fields, 14 parsed from the description text; excluded: 37 with none, 0 ambiguous/implausible).",
+      "n": 51,
+      "confidence": "High"
+    },
+    {
+      "id": "salary.range",
+      "statement": "Annual pay (disclosed postings): median USD 165,625, middle 50% USD 137,538-USD 194,250 (14 postings).",
+      "n": 14,
+      "confidence": "Medium"
+    },
+    {
+      "id": "skills.coverage",
+      "statement": "44 of 51 relevant postings (86%) name at least one concrete skill in the description excerpt analysed; skill shares are lower bounds.",
+      "n": 51,
+      "confidence": "High"
+    },
+    {
+      "id": "skill.java",
+      "statement": "Java is requested in 21 of 51 relevant postings (41%).",
+      "n": 21,
+      "confidence": "Medium"
+    },
+    {
+      "id": "skill.python",
+      "statement": "Python is requested in 13 of 51 relevant postings (25%).",
+      "n": 13,
+      "confidence": "Medium"
+    },
+    {
+      "id": "skill.c",
+      "statement": "C# is requested in 6 of 51 relevant postings (12%).",
+      "n": 6,
+      "confidence": "Low"
+    },
+    {
+      "id": "skill.postgresql",
+      "statement": "PostgreSQL is requested in 9 of 51 relevant postings (18%).",
+      "n": 9,
+      "confidence": "Low"
+    },
+    {
+      "id": "skill.kafka",
+      "statement": "Kafka is requested in 7 of 51 relevant postings (14%).",
+      "n": 7,
+      "confidence": "Low"
+    },
+    {
+      "id": "skill.aws",
+      "statement": "AWS is requested in 7 of 51 relevant postings (14%).",
+      "n": 7,
+      "confidence": "Low"
+    },
+    {
+      "id": "skill.linux",
+      "statement": "Linux is requested in 6 of 51 relevant postings (12%).",
+      "n": 6,
+      "confidence": "Low"
+    },
+    {
+      "id": "skill.react",
+      "statement": "React is requested in 6 of 51 relevant postings (12%).",
+      "n": 6,
+      "confidence": "Low"
+    },
+    {
+      "id": "skill.kubernetes",
+      "statement": "Kubernetes is requested in 6 of 51 relevant postings (12%).",
+      "n": 6,
+      "confidence": "Low"
+    }
+  ],
+  "top_employers": [
+    {
+      "employer": "Charles Schwab",
+      "postings": 7
+    },
+    {
+      "employer": "Procore",
+      "postings": 3
+    },
+    {
+      "employer": "eBay",
+      "postings": 3
+    },
+    {
+      "employer": "Elastic",
+      "postings": 2
+    },
+    {
+      "employer": "CAPPS",
+      "postings": 2
+    },
+    {
+      "employer": "General Motors",
+      "postings": 2
+    },
+    {
+      "employer": "Turing",
+      "postings": 1
+    },
+    {
+      "employer": "Amazon.com Services LLC",
+      "postings": 1
+    }
+  ],
+  "run_notes": {
+    "questions_asked": [
+      {
+        "question": "Which kind of engineer: software, civil, mechanical or electrical?",
+        "answer": "Software"
+      },
+      {
+        "question": "Which city or region in Texas: Austin, Dallas, Houston, or the whole state?",
+        "answer": "Austin"
+      }
+    ],
+    "search_queries": [
+      "Software Engineer @ Austin, TX (last 30d): 43 returned",
+      "Software Developer @ Austin, TX (last 30d): 25 returned"
+    ],
+    "fetch_attempts": 1,
+    "postings_fetched": 52,
+    "postings_analysed": 52,
+    "relevant_postings": 51,
+    "assumptions": [
+      "Assumed mid-level seniority as default",
+      "Assumed any work mode"
+    ],
+    "warnings": [
+      "Batch 0: model skipped 1 postings; keyword fallback used for those."
+    ]
+  }
+}
