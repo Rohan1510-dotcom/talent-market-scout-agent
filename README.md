@@ -1,5 +1,8 @@
 # Talent Market Scout Agent
 
+**Live demo:** https://talent-market-scout-demo.streamlit.app/ (free tier: if it has been idle, it takes ~30 s to wake up,
+and a run takes ~1.5 minutes because of free-tier LLM rate limits)
+
 A human-in-the-loop agent built with **LangGraph + LangChain** that turns a hiring request
 ("Data Analyst, Bangalore") into an evidence-backed **talent market brief**: how many jobs are
 open, what they pay, which skills employers want, and how hard the role will be to hire.
