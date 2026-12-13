@@ -2,55 +2,48 @@
   "role": "Data Analyst",
   "location": "Bangalore",
   "country_code": "in",
-  "generated_at": "2026-12-12 08:44 UTC",
-  "summary": "The Bangalore market for Data Analysts features 54 relevant postings across 50 distinct employers, showing a fragmented employer landscape with low concentration. Salary disclosures are sparse at 6 percent of postings, and demand is heavily anchored by core analytical and database skills like SQL and Power BI.",
+  "generated_at": "2026-12-13 13:59 UTC",
+  "summary": "The talent market for Data Analyst roles in Bangalore shows moderate demand across 56 distinct employers with 64 relevant postings analysed. Pay data is currently very limited with only 3 postings disclosing salaries, pointing to an anecdotal individual range between INR 800,000 and INR 960,000.",
   "insights": [
     {
-      "statement": "Demand is spread thinly across 50 distinct employers, with the top 5 hiring employers accounting for only 17 percent of the 54 relevant postings.",
+      "statement": "Demand is spread across 56 distinct employers with Amazon leading at 3 postings, while the top 5 employers account for 17% of relevant postings out of 64 total.",
       "confidence": "High",
-      "postings_count": 54,
+      "postings_count": 64,
       "fact_ids": [
         "volume.relevant",
         "employers.top"
       ]
     },
     {
-      "statement": "Recency remains active, with 25 of 54 relevant postings, or 46 percent, published in the last 7 days.",
+      "statement": "Hiring momentum is steady with 29 of 64 relevant postings (45%) posted in the last 7 days and a median posting age of 8.1 days.",
       "confidence": "High",
-      "postings_count": 54,
+      "postings_count": 64,
       "fact_ids": [
         "recency.last_7_days"
       ]
     },
     {
-      "statement": "Salary transparency is very low, with usable salary disclosed in only 3 of 54 relevant postings.",
-      "confidence": "High",
-      "postings_count": 54,
-      "fact_ids": [
-        "salary.disclosure"
-      ]
-    },
-    {
-      "statement": "Early signals from the 3 disclosed postings indicate a median annual pay of INR 850,000, with a middle 50 percent range of INR 825,000 to INR 905,000.",
+      "statement": "Pay data is too thin to establish a reliable market range, as only 3 of 64 relevant postings disclose a usable salary, showing anecdotal annual figures of INR 800,000, INR 850,000, and INR 960,000.",
       "confidence": "Low",
       "postings_count": 3,
       "fact_ids": [
+        "salary.disclosure",
         "salary.range"
       ]
     },
     {
-      "statement": "Core technical requirements are led by SQL appearing in 27 of 54 postings and Power BI in 21 of 54 postings.",
-      "confidence": "Medium",
-      "postings_count": 21,
+      "statement": "SQL and Power BI are core technical requirements, requested in 59% (38 of 64) and 47% (30 of 64) of relevant postings respectively.",
+      "confidence": "High",
+      "postings_count": 30,
       "fact_ids": [
         "skill.sql",
         "skill.power_bi"
       ]
     },
     {
-      "statement": "Early data from 6 postings explicitly stating work mode indicates an onsite preference of 83 percent and hybrid at 17 percent.",
-      "confidence": "Low",
-      "postings_count": 6,
+      "statement": "As an early signal based on 10 postings that state a work mode, onsite arrangements dominate at 80% while hybrid sits at 20%.",
+      "confidence": "Medium",
+      "postings_count": 10,
       "fact_ids": [
         "work_mode.mix"
       ]
@@ -58,158 +51,159 @@
   ],
   "recommendations": {
     "suggested_title": "Data Analyst",
-    "salary_band": {
-      "currency": "INR",
-      "period": "annual",
-      "p25": 825000.0,
-      "median": 850000.0,
-      "p75": 905000.0,
-      "based_on_postings": 3
-    },
-    "salary_note": "Advertise INR 825,000-905,000 (middle 50% of 3 disclosed salaries); go above the median INR 850,000 to stand out.",
+    "salary_band": null,
+    "salary_note": "No band recommended: only 3 of 64 relevant postings state pay (INR 800,000, INR 850,000, INR 960,000 a year), too few to represent the market (a band needs 5). Treat these as anecdotal and benchmark with the client's own data.",
     "top_skills": [
       {
         "skill": "SQL",
-        "postings": 27,
-        "share": 0.5
+        "postings": 38,
+        "share": 0.594
       },
       {
         "skill": "Power BI",
-        "postings": 21,
-        "share": 0.389
+        "postings": 30,
+        "share": 0.469
       },
       {
         "skill": "Python",
-        "postings": 20,
-        "share": 0.37
-      },
-      {
-        "skill": "Excel",
-        "postings": 17,
-        "share": 0.315
+        "postings": 27,
+        "share": 0.422
       },
       {
         "skill": "Tableau",
-        "postings": 11,
-        "share": 0.204
+        "postings": 19,
+        "share": 0.297
+      },
+      {
+        "skill": "Excel",
+        "postings": 18,
+        "share": 0.281
       }
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "There are 54 postings across 50 distinct employers with 46% posted in the last 7 days, indicating active competition among many employers for talent."
+    "reason": "64 relevant postings from 56 distinct employers with 29 of 64 postings (45%) added in the last 7 days indicate active competition for talent."
   },
   "facts": [
     {
       "id": "volume.relevant",
-      "statement": "54 of 80 analysed postings are relevant to the role (across 50 employers).",
-      "n": 54,
+      "statement": "64 of 88 analysed postings are relevant to the role (across 56 employers).",
+      "n": 64,
       "confidence": "High"
     },
     {
       "id": "recency.last_7_days",
-      "statement": "25 of 54 relevant postings (46%) were posted in the last 7 days; median posting age is 8.9 days.",
-      "n": 54,
+      "statement": "29 of 64 relevant postings (45%) were posted in the last 7 days; median posting age is 8.1 days.",
+      "n": 64,
       "confidence": "High"
     },
     {
       "id": "employers.top",
-      "statement": "Top hiring employers: Labcorp (2), Moody's (2), Brillio (2), TE Connectivity (2), Quest Global (1). The top 5 account for 17% of relevant postings; 50 distinct employers overall.",
-      "n": 54,
+      "statement": "Top hiring employers: Amazon (3), Quest Global (2), Labcorp (2), Moody's (2), Brillio (2). The top 5 account for 17% of relevant postings; 56 distinct employers overall.",
+      "n": 64,
       "confidence": "High"
     },
     {
       "id": "titles.common",
-      "statement": "Most common advertised titles: Data Analyst (6), Sr. Data Analyst (2), Senior Data Analyst (2), Senior Business Intelligence Analyst (2).",
-      "n": 54,
+      "statement": "Most common advertised titles: Data Analyst (7), Business Intelligence Engineer (3), Senior Data Analyst (2), Senior Business Intelligence Analyst (2).",
+      "n": 64,
       "confidence": "High"
     },
     {
       "id": "work_mode.mix",
-      "statement": "Of 6 postings that state a work mode: onsite 83%, hybrid 17%.",
-      "n": 6,
-      "confidence": "Low"
+      "statement": "Of 10 postings that state a work mode: onsite 80%, hybrid 20%.",
+      "n": 10,
+      "confidence": "Medium"
     },
     {
       "id": "salary.disclosure",
-      "statement": "3 of 54 relevant postings (6%) disclose a usable salary (0 from the API's salary fields, 3 parsed from the description text; excluded: 51 with none, 0 ambiguous/implausible).",
-      "n": 54,
+      "statement": "3 of 64 relevant postings (5%) disclose a usable salary (0 from the API's salary fields, 3 parsed from the description text; excluded: 61 with none, 0 ambiguous/implausible).",
+      "n": 64,
       "confidence": "High"
     },
     {
       "id": "salary.range",
-      "statement": "Annual pay (disclosed postings): median INR 850,000, middle 50% INR 825,000-INR 905,000 (3 postings; 1 converted from hourly/daily/monthly).",
+      "statement": "Only 3 relevant postings state pay (annual: INR 800,000, INR 850,000, INR 960,000; 1 converted from hourly/daily/monthly); too few to estimate a market range.",
       "n": 3,
       "confidence": "Low"
     },
     {
       "id": "skills.coverage",
-      "statement": "41 of 54 relevant postings (76%) name at least one concrete skill in the description excerpt analysed; skill shares are lower bounds.",
-      "n": 54,
+      "statement": "54 of 64 relevant postings (84%) name at least one concrete skill in the description excerpt analysed; skill shares are lower bounds.",
+      "n": 64,
       "confidence": "High"
     },
     {
       "id": "skill.sql",
-      "statement": "SQL is requested in 27 of 54 relevant postings (50%).",
+      "statement": "SQL is requested in 38 of 64 relevant postings (59%).",
+      "n": 38,
+      "confidence": "High"
+    },
+    {
+      "id": "skill.power_bi",
+      "statement": "Power BI is requested in 30 of 64 relevant postings (47%).",
+      "n": 30,
+      "confidence": "High"
+    },
+    {
+      "id": "skill.python",
+      "statement": "Python is requested in 27 of 64 relevant postings (42%).",
       "n": 27,
       "confidence": "Medium"
     },
     {
-      "id": "skill.power_bi",
-      "statement": "Power BI is requested in 21 of 54 relevant postings (39%).",
-      "n": 21,
-      "confidence": "Medium"
-    },
-    {
-      "id": "skill.python",
-      "statement": "Python is requested in 20 of 54 relevant postings (37%).",
-      "n": 20,
+      "id": "skill.tableau",
+      "statement": "Tableau is requested in 19 of 64 relevant postings (30%).",
+      "n": 19,
       "confidence": "Medium"
     },
     {
       "id": "skill.excel",
-      "statement": "Excel is requested in 17 of 54 relevant postings (31%).",
-      "n": 17,
+      "statement": "Excel is requested in 18 of 64 relevant postings (28%).",
+      "n": 18,
       "confidence": "Medium"
     },
     {
-      "id": "skill.tableau",
-      "statement": "Tableau is requested in 11 of 54 relevant postings (20%).",
-      "n": 11,
-      "confidence": "Medium"
+      "id": "skill.etl",
+      "statement": "ETL is requested in 8 of 64 relevant postings (12%).",
+      "n": 8,
+      "confidence": "Low"
     },
     {
-      "id": "skill.snowflake",
-      "statement": "Snowflake is requested in 7 of 54 relevant postings (13%).",
+      "id": "skill.r",
+      "statement": "R is requested in 7 of 64 relevant postings (11%).",
       "n": 7,
       "confidence": "Low"
     },
     {
       "id": "skill.aws",
-      "statement": "AWS is requested in 5 of 54 relevant postings (9%).",
-      "n": 5,
+      "statement": "AWS is requested in 6 of 64 relevant postings (9%).",
+      "n": 6,
       "confidence": "Low"
     },
     {
-      "id": "skill.etl",
-      "statement": "ETL is requested in 4 of 54 relevant postings (7%).",
-      "n": 4,
+      "id": "skill.databricks",
+      "statement": "Databricks is requested in 6 of 64 relevant postings (9%).",
+      "n": 6,
       "confidence": "Low"
     },
     {
-      "id": "skill.looker",
-      "statement": "Looker is requested in 3 of 54 relevant postings (6%).",
-      "n": 3,
-      "confidence": "Low"
-    },
-    {
-      "id": "skill.pandas",
-      "statement": "Pandas is requested in 3 of 54 relevant postings (6%).",
-      "n": 3,
+      "id": "skill.snowflake",
+      "statement": "Snowflake is requested in 6 of 64 relevant postings (9%).",
+      "n": 6,
       "confidence": "Low"
     }
   ],
   "top_employers": [
+    {
+      "employer": "Amazon",
+      "postings": 3
+    },
+    {
+      "employer": "Quest Global",
+      "postings": 2
+    },
     {
       "employer": "Labcorp",
       "postings": 2
@@ -227,19 +221,11 @@
       "postings": 2
     },
     {
-      "employer": "Quest Global",
-      "postings": 1
+      "employer": "Important Company of the Sector",
+      "postings": 2
     },
     {
       "employer": "S&P Global",
-      "postings": 1
-    },
-    {
-      "employer": "Symphoni HR",
-      "postings": 1
-    },
-    {
-      "employer": "The Briminc",
       "postings": 1
     }
   ],
@@ -248,18 +234,17 @@
     "search_queries": [
       "Data Analyst @ Bangalore (last 30d): 43 returned",
       "Business Intelligence Analyst @ Bangalore (last 30d): 29 returned",
-      "Data Analytics Specialist @ Bangalore (last 30d): 19 returned"
+      "Data Analytics Specialist @ Bangalore (last 30d): 29 returned"
     ],
     "fetch_attempts": 1,
-    "postings_fetched": 80,
-    "postings_analysed": 80,
-    "relevant_postings": 54,
+    "postings_fetched": 88,
+    "postings_analysed": 88,
+    "relevant_postings": 64,
     "assumptions": [
-      "All seniority levels considered",
-      "Any work mode considered"
+      "Assuming all seniority levels",
+      "Assuming any work mode (onsite, hybrid, or remote)",
+      "User edited the search plan: titles=['Data Analyst', 'Business Intelligence Analyst', 'Data Analytics Specialist'], location='Bangalore', last 30 days."
     ],
-    "warnings": [
-      "Batch 0: model skipped 1 postings; keyword fallback used for those."
-    ]
+    "warnings": []
   }
 }

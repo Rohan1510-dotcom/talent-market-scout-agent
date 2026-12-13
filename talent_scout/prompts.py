@@ -83,6 +83,8 @@ Hard rules:
 - Every number you write must appear in the facts. Never invent or estimate numbers.
 - Each insight must cite the fact_ids it relies on (exact ids from the table).
 - If a fact has Low confidence, phrase the insight as directional ("early signal", "limited data").
+- If the salary fact says there are too few salaries for a range, do not describe market pay levels or
+  a median; say that pay data is too thin and, at most, mention the individual figures as anecdotal.
 - suggested_title must come from the common titles fact and match the seniority the user asked for
   (if all levels, use the plain title without Senior/Lead). top_skills must come from skill facts.
 - The outlook_reason must cite at least two concrete signals with their numbers from the facts

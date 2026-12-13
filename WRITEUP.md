@@ -49,7 +49,9 @@ Found in real runs and fixed:
 - **Planner drift** to neighbouring roles ("Business Analyst"); fixed with a synonyms-only rule.
 
 Still weak:
-- **Thin salary samples** where disclosure is rare: Bangalore's band rests on 3 of 54 postings (*Low*).
+- **Thin salary samples** where disclosure is rare: only 3 of 64 Bangalore postings state pay, so no band is
+  recommended (a band needs 5). A test run once recommended a band from a single Coinbase ad (₹66 lakh); now
+  such figures are shown only as anecdotal.
   Unusual pay phrasings are missed (counted as "no salary", never guessed).
 - **The outlook is demand-side only.** With no supply data, the LLM weighs volume, freshness, employer count
   and pay against a rubric; both samples came out "Competitive", so it may not discriminate well.

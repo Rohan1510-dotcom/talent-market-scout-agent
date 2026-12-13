@@ -13,7 +13,7 @@ import statistics
 from collections import Counter
 from datetime import datetime, timezone
 
-from .config import HIGH_CONFIDENCE_MIN, MEDIUM_CONFIDENCE_MIN
+from .config import HIGH_CONFIDENCE_MIN, MEDIUM_CONFIDENCE_MIN, MIN_SALARIES_FOR_BAND
 
 # --------------------------------------------------------------------------- #
 # Relevance pre-filter (cheap, used for the "enough postings?" decision)
@@ -110,8 +110,9 @@ _UNIT = r"\s?(?:k\b|lakhs?\b|lacs?\b|lpa\b)"
 _CUR = r"(?:\$|£|€|₹|(?<![a-z])(?:rs\.?|inr|usd|gbp|eur|cad|aud|sgd|zar|chf|pln)\b)"  # 'users. 1' is not Rs. 1
 _NOT_EMPLOYER_PAY = re.compile(r"not (?:published|disclosed)|market estimate|glassdoor|ambitionbox|payscale", re.I)
 _PER = r"(?:\s?/\s?(?:yr|year|hr|hour|month))?"   # "$143,700/year to $194,400/year"
+_CODE = r"(?:\s?(?:inr|usd|gbp|eur|cad|aud|sgd|zar|chf|pln)\b)?"  # "₹6,612,000 INR - ₹6,612,600 INR"
 _SALARY_RX = re.compile(
-    rf"(?P<cur>{_CUR})\s?(?P<a>{_NUM})(?P<au>{_UNIT})?{_PER}"
+    rf"(?P<cur>{_CUR})\s?(?P<a>{_NUM})(?P<au>{_UNIT})?{_CODE}{_PER}"
     rf"(?:\s?(?:-|–|—|to)\s?(?:{_CUR})?\s?(?P<b>{_NUM})(?P<bu>{_UNIT})?)?"
     rf"|(?P<a2>\d+(?:\.\d+)?)\s?(?:-|–|to)\s?(?P<b2>\d+(?:\.\d+)?)\s?(?P<u2>lpa|lakhs?|lacs?)\b"
     rf"|(?P<a3>\d+(?:\.\d+)?)\s?(?P<u3>lpa)\b",
@@ -372,16 +373,26 @@ def compute_stats(postings: list[dict], extractions: list[dict], variants: list[
              f"({source_note}excluded: {excluded.get('missing', 0)} with none, "
              f"{excluded.get('ambiguous', 0) + excluded.get('implausible', 0)} ambiguous/implausible).", n, disclosure_conf)
     if salaries:
-        q1, med, q3 = _quartiles(sorted(salaries))
+        values = sorted(salaries)
+        q1, med, q3 = _quartiles(values)
+        enough = len(values) >= MIN_SALARIES_FOR_BAND
         stats["salary"] = {"currency": currency, "p25": round(q1), "median": round(med), "p75": round(q3),
-                           "n": len(salaries), "disclosed_share": round(disclosed_share, 3)}
-        conf = confidence_for(len(salaries))
+                           "n": len(values), "disclosed_share": round(disclosed_share, 3), "band_ok": enough,
+                           "values": [round(v) for v in values[:MIN_SALARIES_FOR_BAND]]}
+        conf = confidence_for(len(values))
         if disclosed_share < 0.25:  # few employers disclose -> sample may not represent the market
             conf = downgrade(conf)
         converted = sum(c for k, c in periods.items() if k != "annual")
-        add_fact("salary.range", f"Annual pay (disclosed postings): median {_fmt_money(med, currency)}, middle 50% "
-                 f"{_fmt_money(q1, currency)}-{_fmt_money(q3, currency)} ({len(salaries)} postings"
-                 + (f"; {converted} converted from hourly/daily/monthly" if converted else "") + ").", len(salaries), conf)
+        conv_note = f"; {converted} converted from hourly/daily/monthly" if converted else ""
+        if enough:
+            add_fact("salary.range", f"Annual pay (disclosed postings): median {_fmt_money(med, currency)}, middle 50% "
+                     f"{_fmt_money(q1, currency)}-{_fmt_money(q3, currency)} ({len(values)} postings{conv_note}).",
+                     len(values), conf)
+        else:  # too few for quartiles: report the individual figures, clearly anecdotal
+            listed = ", ".join(_fmt_money(v, currency) for v in values)
+            add_fact("salary.range", f"Only {len(values)} relevant "
+                     f"{'postings state' if len(values) > 1 else 'posting states'} pay "
+                     f"(annual: {listed}{conv_note}); too few to estimate a market range.", len(values), "Low")
     else:
         stats["salary"] = None
 

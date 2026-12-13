@@ -156,8 +156,20 @@ def test_large_result_set_is_batched(stubbed, monkeypatch):
     orig = nodes.make_batches
     monkeypatch.setattr(nodes, "make_batches", lambda s: sends.extend(orig(s)) or orig(s))
     state, _ = run_to_end(build_graph(), "Data Analyst, Bangalore", ScoutContext(review_plan=False), {})
-    assert len(state["postings"]) == 240 and len(sends) == 5      # >200 postings -> 5 batches of 50
-    assert all(len(s.arg["postings"]) <= 50 for s in sends)
+    batch = nodes.BATCH_SIZE
+    assert len(state["postings"]) == 240 and len(sends) == -(-240 // batch)   # >200 postings -> ceil(240/batch) batches
+    assert all(len(s.arg["postings"]) <= batch for s in sends)
+
+
+def test_model_only_sees_results_again_when_a_search_failed():
+    from langchain_core.messages import ToolMessage
+    ok = [AIMessage(content="", tool_calls=[{"name": "search_jobs", "id": "a", "args": {}}]),
+          ToolMessage("Fetched 43 postings for 'Data Analyst'", tool_call_id="a")]
+    assert nodes.route_after_tools({"messages": ok}) == "check_results"           # nothing to decide: skip a call
+    failed = ok + [ToolMessage("ERROR fetching 'BI Analyst': HTTP 500", tool_call_id="b")]
+    assert nodes.route_after_tools({"messages": failed}) == "search_agent"        # model may retry
+    empty = ok[:1] + [ToolMessage("Fetched 0 postings for 'Data Analyst'", tool_call_id="a")]
+    assert nodes.route_after_tools({"messages": empty}) == "search_agent"
 
 
 def test_llm_failure_falls_back(monkeypatch):
@@ -233,3 +245,37 @@ def test_vague_answers_proceed_with_assumptions(stubbed, monkeypatch):
 def test_summary_is_capped_at_three_sentences():
     assert nodes.limit_sentences("One. Two. Three. Four.", 3) == "One. Two. Three."
     assert nodes.limit_sentences("Median is USD 1.5k. Done.", 3) == "Median is USD 1.5k. Done."
+
+
+def test_model_gets_short_ids_and_answers_map_back(monkeypatch):
+    seen = {}
+
+    def fake(schema, system, user):
+        items = json.loads(user)
+        seen["ids"] = [i["posting_id"] for i in items]
+        return BatchExtraction(postings=[PostingExtraction(posting_id="2", is_relevant=True, skills=["SQL"]),
+                                         PostingExtraction(posting_id="99", is_relevant=True)])  # 99 doesn't exist
+
+    monkeypatch.setattr(nodes, "structured_call", fake)
+    long_ids = ["RTNXRkVX" * 15 + str(i) for i in range(3)]
+    postings = [{"id": i, "title": "Data Analyst", "company": "C", "location": "X", "description": "SQL"} for i in long_ids]
+    got = nodes._extract(postings, "Data Analyst")
+    assert seen["ids"] == ["1", "2", "3"]                     # the model never sees the 120-character ids
+    assert list(got) == [long_ids[1]] and got[long_ids[1]]["posting_id"] == long_ids[1]   # mapped back; 99 dropped
+
+
+def test_brief_has_no_band_when_only_one_posting_states_pay(stubbed, monkeypatch):
+    api = jsearch_api()
+
+    def one_salary(*args):
+        data = api(*args)
+        for job in data["data"]["jobs"]:
+            if job["job_id"] != "j1":                                           # only one job states pay
+                job["job_min_salary"] = job["job_max_salary"] = None
+        return data
+
+    monkeypatch.setattr(tools, "fetch_jobs_page", one_salary)
+    state, _ = run_to_end(build_graph(), "Data Analyst, Bangalore", ScoutContext(review_plan=False), {})
+    rec = state["brief"]["recommendations"]
+    assert rec["salary_band"] is None
+    assert "No band recommended" in rec["salary_note"] and "middle 50%" not in rec["salary_note"]

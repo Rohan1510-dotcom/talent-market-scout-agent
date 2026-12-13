@@ -124,3 +124,22 @@ def test_salary_parser_edge_cases_from_real_postings():
     assert ex("Salary: ₹7–10 LPA • Key skills: SQL", "INR")["salary_min"] == 700_000
     assert ex("Pay is not published; ₹4–7 LPA is a market estimate", "INR") is None
     assert ex("train business users. 1. Presenting Insights", "INR") is None
+
+
+def test_salary_range_with_currency_codes_after_numbers():
+    from talent_scout.analysis import extract_salary_from_text as ex
+    s = ex("Annual base salary range (excluding equity and bonus):: ₹6,612,000 INR - ₹6,612,600 INR", "INR")
+    assert (s["salary_min"], s["salary_max"]) == (6_612_000, 6_612_600)
+
+
+def test_no_salary_band_from_too_few_postings():
+    from talent_scout.analysis import compute_stats
+    from talent_scout.config import MIN_SALARIES_FOR_BAND
+    postings = [{"id": str(i), "title": "Senior Software Engineer", "company": f"C{i}", "location": "Bangalore",
+                 "created": None, "description": "", "salary_min": 6_612_000 if i == 0 else None,
+                 "salary_max": 6_612_600 if i == 0 else None, "salary_period": "YEAR"} for i in range(40)]
+    extractions = [{"posting_id": str(i), "is_relevant": True, "skills": [], "work_mode": "any"} for i in range(40)]
+    stats = compute_stats(postings, extractions, ["Senior Software Engineer"], "INR")
+    assert stats["salary"]["n"] == 1 and stats["salary"]["band_ok"] is False and MIN_SALARIES_FOR_BAND > 1
+    fact = next(f for f in stats["facts"] if f["id"] == "salary.range")
+    assert fact["confidence"] == "Low" and "too few" in fact["statement"] and "middle 50%" not in fact["statement"]

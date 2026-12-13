@@ -73,6 +73,7 @@
       "SQL",
       "Excel",
       "Python",
+      "PowerPoint",
       "Power BI",
       "Tableau"
     ]
@@ -176,10 +177,10 @@
     "publisher": "Aerocontact.com",
     "url": "https://www.aerocontact.com/en/aerospace-aviation-jobs/data-analyst-digital-workplace-hf~1218602.html",
     "query": "Data Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
       "AWS",
-      "ServiceNow"
+      "Python"
     ]
   },
   {
@@ -198,7 +199,6 @@
     "query": "Data Analyst",
     "llm_relevant": true,
     "llm_skills": [
-      "SAS",
       "SQL",
       "Python",
       "Excel"
@@ -257,7 +257,8 @@
     "llm_relevant": true,
     "llm_skills": [
       "SQL",
-      "Python"
+      "Python",
+      "ETL"
     ]
   },
   {
@@ -281,8 +282,11 @@
       "Excel",
       "Power BI",
       "SAS",
+      "R",
       "Databricks",
-      "Snowflake"
+      "Snowflake",
+      "Azure",
+      "Google Cloud Platform"
     ]
   },
   {
@@ -303,6 +307,13 @@
     "llm_skills": [
       "SQL",
       "Python",
+      "R",
+      "Google Analytics 4",
+      "Firebase",
+      "Mixpanel",
+      "Amplitude",
+      "CleverTap",
+      "MoEngage",
       "Power BI",
       "Tableau",
       "Looker",
@@ -325,11 +336,8 @@
     "publisher": "Jobs At YASH Technologies",
     "url": "https://careers.yash.com/job/Bangalore-Sr_-Data-Analyst-Qliksense-Job-KA/1370423866/",
     "query": "Data Analyst",
-    "llm_relevant": true,
-    "llm_skills": [
-      "Snowflake",
-      "Azure DevOps"
-    ]
+    "llm_relevant": false,
+    "llm_skills": []
   },
   {
     "id": "VlcwTUhSOEZpRm5WMHYyWEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVkpNZGtwSU1IQllZbkpqUTJWdWNWSmtiV2xzVWsxdlJVeFRaMWsyV21GWFkwNVFla1JSYm13dFVYTlFiMU53VmpKU1NWcHlZMnMzZFdVM1prVmxOVGxYVmtkWVowdEJRbW96WWxwRFZYWlRjRnAwV21OM01sSklZMDlyVTJGQk5YWnVjbTVDWjBaSmREbGljM3BSVlRGTU4yTlNOVzVHU3pONlEyOVdNRXRGYWs1akxYVVNGemhuVldSaExWOVFSSEl0UldkTVVWQjZaaTE1TFZGbkdpSkJTRTR3UlRkRmR6QkhRbEl3TmxCRVdHVlZVR0pKZG5KeVdrRTRhbEJxYlVGbjoyZTQ0NWNiZQ",
@@ -345,11 +353,13 @@
     "publisher": "Instahyre",
     "url": "https://www.instahyre.com/job-558818-lead-analyst-mis-change-analytics-at-evalueserve-bangalore/",
     "query": "Data Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
       "SQL",
       "Qlik Sense",
       "Python",
+      "ClickHouse",
+      "QlikView",
       "Tableau"
     ]
   },
@@ -371,7 +381,7 @@
     "llm_skills": [
       "SQL",
       "Python",
-      "pandas"
+      "Pandas"
     ]
   },
   {
@@ -390,11 +400,14 @@
     "query": "Data Analyst",
     "llm_relevant": true,
     "llm_skills": [
+      "Machine Learning",
       "AWS",
       "Python",
-      "pandas",
+      "Pandas",
       "TensorFlow",
-      "Docker"
+      "Docker",
+      "NumPy",
+      "scikit-learn"
     ]
   },
   {
@@ -417,8 +430,11 @@
       "Python",
       "Pandas",
       "NumPy",
+      "SciPy",
+      "Scikit-learn",
       "Power BI",
-      "Tableau"
+      "Tableau",
+      "DAX"
     ]
   },
   {
@@ -462,7 +478,6 @@
     "llm_skills": [
       "Power BI",
       "Tableau",
-      "Statistics",
       "R",
       "Python"
     ]
@@ -483,9 +498,11 @@
     "query": "Data Analyst",
     "llm_relevant": true,
     "llm_skills": [
-      "Excel",
+      "Microsoft Office",
       "SQL",
-      "Power BI"
+      "Power BI",
+      "Excel",
+      "Data Analysis"
     ]
   },
   {
@@ -505,7 +522,17 @@
     "llm_relevant": true,
     "llm_skills": [
       "Relativity",
+      "Nuix",
+      "Everlaw",
+      "Viewpoint",
       "EnCase",
+      "Cellebrite",
+      "FTK",
+      "ReadySuite",
+      "SafeCopy",
+      "TreeSize",
+      "Trident",
+      "Aid4 Email",
       "MS Access"
     ]
   },
@@ -525,7 +552,8 @@
     "query": "Data Analyst",
     "llm_relevant": true,
     "llm_skills": [
-      "SQL"
+      "SQL",
+      "Databricks"
     ]
   },
   {
@@ -560,14 +588,7 @@
     "url": "https://jobs.mahindracareers.com/job/Bangalore-Manager-Data-Analytics-%28Lead-Data-Scientist%29-Bang/1382884800/",
     "query": "Data Analyst",
     "llm_relevant": false,
-    "llm_skills": [
-      "SQL",
-      "Python",
-      "Java",
-      "Docker",
-      "Kubernetes",
-      "AWS"
-    ]
+    "llm_skills": []
   },
   {
     "id": "TS1JUVVBVTZ4N3NROXJ0b0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXazUxZDBreVdXUXdPVlJRY0drMVFVOTJaMjFPY2pSNExXOWFUVFJPVlZCQmVuRmtiWE5TY2pCYU5UaFRlRjlSWkVReldXSTROSGRPTTJReGJXcHpReTExTTI5RlVERXROemN3WXpKNFdFcFFORFZ1Y0ZkalJ6QkJVV3hPY1Raek1tcFFjVEpCZEVGVVkzaEpTMFZSWDBjd1UxOW5kMEZEV1RCV05taHpSMmxGU2pNNVNEa1NGMWRCV1dSaE56Wm1SMHhpU210UVNWQnlOMVI0TUZGckdpSkJTRTR3UlRkSE1tRlVia3BZWjJwd1UxcEpXVXRGTldkaVVrWnZORWhUYVU1QjphMmE3MTg2Mg",
@@ -586,8 +607,11 @@
     "llm_relevant": true,
     "llm_skills": [
       "Python",
+      "PySpark",
       "SQL",
-      "AWS"
+      "TypeScript",
+      "JavaScript",
+      "Git"
     ]
   },
   {
@@ -629,7 +653,7 @@
       "SQL",
       "Looker",
       "Tableau",
-      "GCP"
+      "Google Cloud Platform"
     ]
   },
   {
@@ -647,7 +671,13 @@
     "url": "https://www.shine.com/jobs/rentomojo-data-analyst-hiring-drive-bangalore-urban/rentomojo/20122117",
     "query": "Data Analyst",
     "llm_relevant": true,
-    "llm_skills": []
+    "llm_skills": [
+      "Power BI",
+      "MySQL",
+      "PostgreSQL",
+      "Python",
+      "Excel"
+    ]
   },
   {
     "id": "Q2xKTlplTDNHeE1GZS0zUUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbG96TVRSZlpEbDZaRVJ5VkVKd1dISXRhV2hvWnkwelUyMUhkMlJPVVY4eldrNDRVMVE0YUc1dmNHZE5RVVJIVVhoM1NFMXhOMDloYlY5dGRTMWZhWGRxV0VrNFJsOVlhSGt0ZHpBMkxUQXhTblJFVW5VM1QxRXpjVzFCY2xCNmVFSmpjMDVpYTJOUFNsUkRTVXhvVTJGR1dtdDVhRU53YkZaRFJraDZabGt6UkU0MU1qRVNGMWRCV1dSaE56Wm1SMHhpU210UVNWQnlOMVI0TUZGckdpSkJTRTR3UlRkSU5VWlhPVlF0TkdSSGNVNWxPSFJGTFc1emJGQkxhbEY2VkRkUjo1OWFmMTg4Mw",
@@ -703,7 +733,7 @@
     "publisher": "Jooble",
     "url": "https://in.jooble.org/jdp/5737580450880591371",
     "query": "Data Analyst",
-    "llm_relevant": true,
+    "llm_relevant": false,
     "llm_skills": []
   },
   {
@@ -727,7 +757,8 @@
       "SQL",
       "Snowflake",
       "Alteryx",
-      "Python"
+      "Python",
+      "GitHub"
     ]
   },
   {
@@ -745,11 +776,7 @@
     "url": "https://jobs.thermofisher.com/global/en/job/R-01377110/Business-Analyst-III",
     "query": "Data Analyst",
     "llm_relevant": false,
-    "llm_skills": [
-      "SQL",
-      "SAP",
-      "Oracle"
-    ]
+    "llm_skills": []
   },
   {
     "id": "ZmxnU2d5SHlEdVBmaE0tUUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbE54ZG1sb2VGVTVZV3BFYzJwdFVFSTRZM1Y2WWs5YWJFd3dkRkpmUVd4cGIweGlVREJHUlZaV1JETkdkV3hVZVRkSlVHcDBNMlZyUWtsNVNIRkZSRTVUVG5oM1dXdEdlVEUyZGpOTGNXcEVVVXRmTWpNNGJtbENiV2Q1T0dkd2FIZFhVMUpxVmtndGQyZHVhV2hhWDFSM2RuZENNbTlwZW1OTVEyeFRhSEF5TUZJM1JqY1NGMWRuV1dSaE9HazVTVTl1U0drdFoxQjRZMjFGYjFGM0dpSkJTRTR3UlRkR1RFcEdUMjEyYmpaNlJFWkZRMU5DWW5SUWRHRkRkMjQyTVRobjplMzZhMjA2MQ",
@@ -767,7 +794,8 @@
     "query": "Data Analyst",
     "llm_relevant": true,
     "llm_skills": [
-      "Excel"
+      "Excel",
+      "Google Sheets"
     ]
   },
   {
@@ -784,7 +812,7 @@
     "publisher": "LinkedIn",
     "url": "https://in.linkedin.com/jobs/view/data-management-analyst-emea-time-zone-at-qualcomm-4479388100",
     "query": "Data Analyst",
-    "llm_relevant": true,
+    "llm_relevant": false,
     "llm_skills": [
       "Workday",
       "Excel"
@@ -848,9 +876,11 @@
       "SQL",
       "Excel",
       "Python",
+      "R",
       "Tableau",
       "Power BI",
-      "Looker"
+      "Looker",
+      "Metabase"
     ]
   },
   {
@@ -870,9 +900,15 @@
     "llm_relevant": true,
     "llm_skills": [
       "Snowflake",
+      "Microsoft Fabric",
       "SQL",
+      "GitHub",
+      "Business Objects",
+      "Datameer",
+      "MS Access",
       "Tableau",
-      "Power BI"
+      "Power BI",
+      "Streamlit"
     ]
   },
   {
@@ -892,8 +928,11 @@
     "llm_relevant": true,
     "llm_skills": [
       "SQL",
+      "Google Cloud Platform",
       "BigQuery",
       "Looker",
+      "LookML",
+      "ETL",
       "Python"
     ]
   },
@@ -956,8 +995,10 @@
     "publisher": "Careers At ExxonMobil",
     "url": "https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-SC-Business-Intelligence-Analyst-KA-560066/1456268800/",
     "query": "Business Intelligence Analyst",
-    "llm_relevant": true,
-    "llm_skills": []
+    "llm_relevant": false,
+    "llm_skills": [
+      "Machine Learning"
+    ]
   },
   {
     "id": "MGNhTlJtMnZYY2FDdVRPcEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXa1pTWW5VeE5qaGxZV3hzTTBKd01XcFFMUzA0UlU1MlZUSkhWRGxhVDNwTVYwNUZWUzA0UjBRdGVHVjZOMFpQUjBwbmRVYzJSVmd0TldWamQzY3ROR3BoUWpWdVRHRXpaR0ptWDBkc1MwdExVWEZuV0RCcmFHTmZWbm81WVRBMVVDMUJkR1ZEUkVkblozVklkRTVwWWxoeVJtUjRlbFZpVEhKRlV6VmZOSE5tUkUxbWRtMFNGMUIzYTJSaExXcG9TRTFwUzNCMFVWQjNZV0oxTWxGM0dpSkJTRTR3UlRkSExUQk5hM05NVUU1WGNVUkJiVGhmZVhoQmFqRnhaMDFvUld4Mzo2OTEyNTMxYg",
@@ -975,7 +1016,8 @@
     "query": "Business Intelligence Analyst",
     "llm_relevant": true,
     "llm_skills": [
-      "Python"
+      "Python",
+      "ETL"
     ]
   },
   {
@@ -992,7 +1034,7 @@
     "publisher": "LinkedIn",
     "url": "https://in.linkedin.com/jobs/view/lead-business-data-intelligence-at-east-west-seed-4495928306",
     "query": "Business Intelligence Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": []
   },
   {
@@ -1011,9 +1053,13 @@
     "query": "Business Intelligence Analyst",
     "llm_relevant": true,
     "llm_skills": [
-      "Communication",
+      "Coupa",
+      "Ariba",
+      "SharePoint",
+      "Visio",
+      "Power BI",
       "Excel",
-      "Power BI"
+      "Data analysis"
     ]
   },
   {
@@ -1066,11 +1112,12 @@
     "publisher": "NextHire",
     "url": "https://www.nexthireconsulting.com/jobs/view/lead-business-intelligence-developer-at-publicis-groupe-holdings-b-v-bengaluru-gxdmusesah/",
     "query": "Business Intelligence Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
       "Databricks",
       "SQL",
-      "Tableau"
+      "Tableau",
+      "SAP BusinessObjects"
     ]
   },
   {
@@ -1090,7 +1137,10 @@
     "llm_relevant": true,
     "llm_skills": [
       "Power BI",
-      "Power Query"
+      "Power Query",
+      "Power Platform",
+      "Power Automate",
+      "Microsoft Fabric"
     ]
   },
   {
@@ -1107,9 +1157,11 @@
     "publisher": "Unstop",
     "url": "https://unstop.com/jobs/business-intelligence-engineer-phonepe-1834165",
     "query": "Business Intelligence Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
-      "SQL"
+      "Qlik",
+      "SQL",
+      "Hive"
     ]
   },
   {
@@ -1126,7 +1178,7 @@
     "publisher": "Jooble",
     "url": "https://in.jooble.org/jdp/8720260692842568117",
     "query": "Business Intelligence Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
       "SQL",
       "Sisense",
@@ -1134,7 +1186,9 @@
       "Tableau",
       "Excel",
       "Google BigQuery",
-      "PostgreSQL"
+      "PostgreSQL",
+      "Fivetran",
+      "dbt"
     ]
   },
   {
@@ -1168,13 +1222,13 @@
     "publisher": "LinkedIn",
     "url": "https://in.linkedin.com/jobs/view/business-intelligence-engineer-fcgt-at-amazon-4486166209",
     "query": "Business Intelligence Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
-      "SQL",
-      "Python",
-      "Tableau",
       "Redshift",
-      "Oracle"
+      "Oracle",
+      "Tableau",
+      "Python",
+      "SQL"
     ]
   },
   {
@@ -1228,13 +1282,14 @@
     "publisher": "Talent.com",
     "url": "https://in.talent.com/view?id=628838511975007233",
     "query": "Business Intelligence Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
       "Redshift",
       "Oracle",
       "Tableau",
       "Excel",
-      "PowerBI",
+      "MicroStrategy",
+      "Power BI",
       "Python",
       "Java",
       "R"
@@ -1290,7 +1345,9 @@
     "query": "Business Intelligence Analyst",
     "llm_relevant": false,
     "llm_skills": [
-      "Excel"
+      "PowerPoint",
+      "Excel",
+      "Word"
     ]
   },
   {
@@ -1307,12 +1364,13 @@
     "publisher": "LinkedIn",
     "url": "https://in.linkedin.com/jobs/view/senior-bi-engineer-at-quest-global-4495699636",
     "query": "Business Intelligence Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
       "DAX",
       "SQL",
       "Power BI",
-      "Amazon QuickSight"
+      "Amazon QuickSight",
+      "Databricks"
     ]
   },
   {
@@ -1366,9 +1424,7 @@
     "url": "https://in.linkedin.com/jobs/view/competitive-intelligence-senior-research-analyst-pharma-at-c5i-4497785363",
     "query": "Business Intelligence Analyst",
     "llm_relevant": false,
-    "llm_skills": [
-      "Excel"
-    ]
+    "llm_skills": []
   },
   {
     "id": "em9iUmRwT2JYSkc2T1RHZEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbU5EVWs1MVgzbE1iR1p3YzBacGJVbEZSME5EYlhKclpsWTRkVTlOZUVkRlJuaE5SMXBoWlVGNVJHRmhUR2N3VEc5UFIwSlVRWEo2TWxCcVRGRnFhRmQ1WHpCcVl6RmZMVTlJWVhacWIwNXVjSEJVWlhGRlZ6UkViSFZuVG5kdlpVTTFaSEEyTUU1S1kyOTZhMjlrVmpnM1VrRjZia0ZwTTFGdExURkpOMjFJT0VselRUQVNGMUpCYTJSaE5VUkdRMUJwWnpCUVJWQnRTM0pIZFZFNEdpSkJTRTR3UlRkSVRuWnFaR3N3VGxKT1ZXSnhiblpzYTBWYVUzWTBVM3A0TFhWbjo5M2VmNTUzNg",
@@ -1385,7 +1441,10 @@
     "url": "https://in.linkedin.com/jobs/view/growth-business-analytics-associate-at-angel-one-4493885200",
     "query": "Business Intelligence Analyst",
     "llm_relevant": true,
-    "llm_skills": []
+    "llm_skills": [
+      "Clevertap",
+      "Mixpanel"
+    ]
   },
   {
     "id": "NEEzbjNabFo5aGQyQWJGdUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZVXQ1ZUZSWVdqTmpkRk0wYkVkbldVZHpXV3BWU2s1c05YQkVaa3hPUTFOamJUY3lUVFJqVUdsNE5WZEhWRlF5T0VrdGQwUmliWGx5U204eFYwNUZXVmh0V1dSSE9HWmtOWFZqYkhSdGRrNDRXa3R5UzBaM1p6QnFkM001YzFwM1YzTmFRVTVRYjBZNGNrOUxNalJ6VGpSS2NtNVlkMVZmUW5WSFUzQnVjazVLUldOeVNGTVNGMUpCYTJSaE5VUkdRMUJwWnpCUVJWQnRTM0pIZFZFNEdpSkJTRTR3UlRkRlFVWmlhMUZUWW5NeVpGbDJUVWN0T1RkSFdsWmZRMGN0ZG14bjo2NTc0Yjg2Mg",
@@ -1423,8 +1482,13 @@
       "Power BI",
       "Tableau",
       "Databricks",
+      "Dataiku",
+      "Spark",
+      "Delta Lake",
+      "SQL",
       "Python",
-      "SQL"
+      "Azure",
+      "AWS"
     ]
   },
   {
@@ -1441,9 +1505,10 @@
     "publisher": "Shine",
     "url": "https://www.shine.com/jobs/power-bi-developer-microsoft-fabric-4-years-mysore-mysuru/important-company-of-the-sector/20184205",
     "query": "Business Intelligence Analyst",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
       "Power BI",
+      "Microsoft Fabric",
       "DAX",
       "Power Query"
     ]
@@ -1484,10 +1549,8 @@
     "publisher": "Apna Jobs",
     "url": "https://apna.co/job/bengaluru/data-automation-consultant-1253389856",
     "query": "Data Analytics Specialist",
-    "llm_relevant": true,
-    "llm_skills": [
-      "Python"
-    ]
+    "llm_relevant": false,
+    "llm_skills": []
   },
   {
     "id": "OWxIQkxvTTNVRDR2aFJoaEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZazlEU1hrMlZrRnRaVUp1YlVWSFdVOWphVXhZYTJwQlVuRkZUelZEUVdocmExVTVWMUYzY25saVdGWlpla05TV0VVdGFWcHhSWE4zZG5Ga1UyWmZNVmhhWVUxMWFqTmFjV3hwV1RKNVYxRkVibWRGY2t0eFNuVmphMVZaYlRGQ1dWOUVUMGxpUWs1NWVubHRORXR0TmpKRlVtRlpMV1ZrZUd0clVEZzFZbTFXWkVGYVNqQVNGMHgzYTJSaE9ISnRRaTFYYlhGMGMxQnRTVk5sYzBFd0dpSkJTRTR3UlRkSWNsQlVkRXhMWVZoYVIzSlhZVU0yTURKRVlWVjJTMFZLVWpabjo4ODQ2NzUyYQ",
@@ -1520,7 +1583,7 @@
     "publisher": "Baxter",
     "url": "https://jobs.baxter.com/en/job/bengaluru/analyst-it/152/104423475712",
     "query": "Data Analytics Specialist",
-    "llm_relevant": false,
+    "llm_relevant": true,
     "llm_skills": [
       "AWS Athena",
       "Power BI",
@@ -1530,7 +1593,7 @@
       "SQL",
       "AWS",
       "Azure",
-      "Snowflake",
+      "JDE",
       "SAP"
     ]
   },
@@ -1549,15 +1612,7 @@
     "url": "https://in.linkedin.com/jobs/view/risk-analytics-snowflakes-databricks-senior-at-ey-4499133852",
     "query": "Data Analytics Specialist",
     "llm_relevant": false,
-    "llm_skills": [
-      "Snowflake",
-      "Azure Databricks",
-      "PySpark",
-      "Python",
-      "SQL",
-      "Delta Lake",
-      "ETL"
-    ]
+    "llm_skills": []
   },
   {
     "id": "VjFoNjVOMEQzRnBQOWFDdEFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVVptZW5oa1dUbFNMVXBZUm1kck9HRk1PVzVCVlRKMFFtdGxkbmRyZFZKQ1VHbEdRV2RGZERNNVNuWnJOVGhTYldWUVZFcHNNSGx1WjA1VFFtdG9WMWREWlY5clVtZ3dWbkZpUm1wVlMzSmlhVGh5WlRkelVGUlROMUJWUzBWQlgwbHdXR1Y2U0daTmVHZElZMUJzUTJabE1IcEVRWGxPUTJOYWEwNHhTMEZzWjJoTWNrNFNGMHgzYTJSaE9ISnRRaTFYYlhGMGMxQnRTVk5sYzBFd0dpSkJTRTR3UlRkSVYzWlNkUzFOYlhCdlNWVnRPRlJuTkRKdFZVVmFkRWRzUzA5UjozZmE3MjZlNA",
@@ -1620,14 +1675,7 @@
     "url": "https://in.jooble.org/rjdp/6416942473993037921",
     "query": "Data Analytics Specialist",
     "llm_relevant": false,
-    "llm_skills": [
-      "Python",
-      "SQL",
-      "Git",
-      "Docker",
-      "AWS",
-      "Azure"
-    ]
+    "llm_skills": []
   },
   {
     "id": "eHo0dlh3d0puRkZkNkF3bUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVGg2TjBGd01XZFlZbG94UVhGYU4ybG1WamhaTmxwT1Z6QlFMVkYyUTFRMmQxSm1RWEF3WXpKNWVucHRURVZXVVU5VlpYaFRURnBJUkZGMGJVdEJWVkk1Y2xOSmRtYzNNVjlaT1ZNeFNsOWxjalJLUmtkRVdrTnRXV0kyWlRNMlQwNHpZemRFTkZGblNYcEtjbXAzU1VaUmFreDVOMVpKY1dFd1ZFdDRlSGw1ZFZWTVRrd1NGMDFSYTJSaE9XVlZSRzgyTUhCMFVWQnNjMTh4ZVZGVkdpSkJTRTR3UlRkRlpYQjZSbTEzZDNaWFZHbFdaVlptVmtSNlkxUlNjWEZCZERWMzo5ODQzNjg4ZA",
@@ -1645,8 +1693,185 @@
     "query": "Data Analytics Specialist",
     "llm_relevant": true,
     "llm_skills": [
-      "SAP",
-      "Excel"
+      "Microsoft Office Suite",
+      "SAP"
+    ]
+  },
+  {
+    "id": "cEhXdTUyMGthYkZDYnkyQ0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZa0ZrYkhFMFJDMW1ZVEZYVDNwWlZqTjZVSEU0U1VGYU1XVjRVamx6T1c5YVEybG5ZMDV2VW05TGMyeDFXRmhKYlRoRVlteE9OMkZyYTBJNWVUbE9iR1puVVRCMVJYcEJVRUpzUkhWSlgyNXFSVGwxUVRsUmRYVkphM3B5TTJsYU5YTnhaRlZUVVROSExWWk9hMlZCYTNkTVgwWndhRGxYUkUxMlpUZFFWa3B0Ymxrd2RtWVNGM1EyVVdWaE5ESm9UR0ZwV25kaWExQnVZVzB4ZFZGbkdpSkJTRTR3UlRkR1YybHFaRTh3ZGxwT1FVdHJVMjFuTnpsaGJGcHhXRFZtWjJSMzpiNjA2ZWYyOQ",
+    "title": "Data Analyst-Ecolab",
+    "company": "The iScale",
+    "location": "Bengaluru, Karnataka",
+    "created": "2026-12-11T00:00:00.000Z",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "salary_source": null,
+    "salary_text": null,
+    "publisher": "JobLeads",
+    "url": "https://www.jobleads.com/in/job/data-analyst-ecolab--bengaluru--e2256aa4c2513d6afdb580f5f81960703",
+    "query": "Data Analytics Specialist",
+    "llm_relevant": true,
+    "llm_skills": [
+      "Power BI",
+      "SQL",
+      "ETL",
+      "Databricks",
+      "Python"
+    ]
+  },
+  {
+    "id": "ZHo5ZnNMeG5nSEEtcGthbkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbmxKZG1WellXRjZRMmxmT1hOZlEwMHlSems0V1ZBd2NtYzJiSHBtYXpoc01XNWxVblZzU25RMmRqTmpTMVpsYVd3MVVHWmpVamRKVkcxM01tMVpTRzlZWTA1WU9FVkhTRlprVEdvMlFVZEhTRE13TldJMVpYaE1ablpwTkcweGNIUkRMVWRsYTJ4ME5tdFpkMVZKTldNeU1YQkVRMHBxTURKWmFscHNRMEphVG1JemJXc1NGM1EyVVdWaE5ESm9UR0ZwV25kaWExQnVZVzB4ZFZGbkdpSkJTRTR3UlRkR1dtWlFZbEJPVDBsc2NVNVFVa0pDYmtkWlMzUnRiSG93ZFdSbjoyNGM5ZWNhNg",
+    "title": "Principal Scientist - Genomics & Advanced Data Analytics",
+    "company": "Syngene International Limited",
+    "location": "Bengaluru, Karnataka",
+    "created": "2026-11-24T00:00:00.000Z",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "salary_source": null,
+    "salary_text": null,
+    "publisher": "LinkedIn",
+    "url": "https://in.linkedin.com/jobs/view/principal-scientist-genomics-advanced-data-analytics-at-syngene-international-limited-4492665785",
+    "query": "Data Analytics Specialist",
+    "llm_relevant": false,
+    "llm_skills": [
+      "R",
+      "Python"
+    ]
+  },
+  {
+    "id": "U1VxcVVYR3ZCSzhUV1JqWkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXbUpaTVdWeFptOWlXV3BPTldWVVZ6ZGpWMU5YV0hsNVJIaFRSRjlPZGtaeVZVOXFkMDFMVlV4bmFEVjJiVzlZWDNabU1DMHRhbVpuWWtsblJVWlVOVjlRVGtoeVVraDRTa2hsYkdWQlRHOXNXVXBRV2pkaVZsb3dSbkJpVkRSMU1YaGFURzA1VDBaMlJFSlBlbXBCVm5sVGJrOVhkVTkzT1ZsQlJtaHBkalV6ZVhKcGJVTVNGM1EyVVdWaE5ESm9UR0ZwV25kaWExQnVZVzB4ZFZGbkdpSkJTRTR3UlRkR2QwRlpkVWt4VDFOWFJFaG9jVTVqWW0xakxUUjFSMUpyYUVwUjoxODVlM2M2MA",
+    "title": "Data Scientist II, Competitive Intellegence",
+    "company": "Expedia Group",
+    "location": "Bengaluru, Karnataka",
+    "created": "2026-12-06T00:00:00.000Z",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "salary_source": null,
+    "salary_text": null,
+    "publisher": "Expedia Group | Careers",
+    "url": "http://careers.expediagroup.com/job/data-scientist-ii-competitive-intellegence/bangalore-bangalore/R-111780/",
+    "query": "Data Analytics Specialist",
+    "llm_relevant": true,
+    "llm_skills": [
+      "SQL",
+      "Python",
+      "R"
+    ]
+  },
+  {
+    "id": "a21SQTBDR1AteExaZTBqQkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV1ZVUjBaU2VHTmFkRnBFUkdSVGMxTklUMVo2YWxNdGRFUTFUMFI2Y2xkRWJrTmliRGhpTWpkaFpGTnJkVzlxUlU1VmJWVlFZVUo2Ym1zMFNWTjJRbUZWYUd4cVpEUTFjR3RzZVU1RmRFRnVTMVZLWWpKc1pWVXlUSGRmYVdkT1ZtOVNhbFZaT0ZCSWNXdFVZbWxPZUdRNGEwWklXSGRwVDNCNGRFWlZNaTB3YTFnNVdGb1NGM1EyVVdWaE5ESm9UR0ZwV25kaWExQnVZVzB4ZFZGbkdpSkJTRTR3UlRkR05VTmhhbTV4WVhOQ1FUTTBjVlZMYmtFd1RYaGtaelZxZG14bjpiMjcwODUwYQ",
+    "title": "Data Analytics and Business Intelligence Specialist",
+    "company": "Nasdaq Corporate Solutions India Pvt Ltd",
+    "location": "Bengaluru, Karnataka",
+    "created": "2026-11-23T00:00:00.000Z",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "salary_source": null,
+    "salary_text": null,
+    "publisher": "Apna Jobs",
+    "url": "https://apna.co/job/1842488578",
+    "query": "Data Analytics Specialist",
+    "llm_relevant": true,
+    "llm_skills": [
+      "SQL",
+      "Power BI",
+      "Tableau",
+      "Looker"
+    ]
+  },
+  {
+    "id": "aHFNbGU4eERQNE9nVTJLSUFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVko2Tmt3eVNVWXdkR2RNWTNReWF6UlZWMjFXV0VSM1pYZE9hVzVzTWpkUVRuWkZWamwyTUZaT05EVXdOVXhIU0c5MGJXTmpWM1pvWDBFMGQwbHlTVUZ0ZEhoRGJtRjBhSGg1YnpOeVlYcE9URU5RUm5GSVpGZ3hhbWM0ZWxGVVRHTkxUSGszYVVWRE5FSTRRbHBIZUdsNlRYRnVhMVJuVkRoeVlVNXJSMVZUVURndFp6WVNGM1EyVVdWaE5ESm9UR0ZwV25kaWExQnVZVzB4ZFZGbkdpSkJTRTR3UlRkR01sWXlNVmR1YlUwMk5HMVBZM0ozVDBGUVozWmxSMkpZV0c5MzphMzgwMmExOA",
+    "title": "Patient Data Analytics Professional",
+    "company": "Bootminds System",
+    "location": "Bengaluru, Karnataka",
+    "created": "2026-12-07T00:00:00.000Z",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "salary_source": null,
+    "salary_text": null,
+    "publisher": "Shine",
+    "url": "https://www.shine.com/jobs/patient-data-analytics-professional/bootminds-system/20194528",
+    "query": "Data Analytics Specialist",
+    "llm_relevant": false,
+    "llm_skills": []
+  },
+  {
+    "id": "WGRyRnB1UzMwNUpSeW9XVkFBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZbUpaZFVGdFMzZzFaR3BSVGpGUmFETXRhREUwZVV4eGVHUk1VVGhsY0hZM1JHTkxOMHhXVUVVMlVGWTVhelZtV0ZKT2VWRkpkalE1T1daNlZFZzJObE5XTmxKa1drMTFTM2hSWDNkVVRHSnFUbVZRU1dGclJUbFBWbGxqTFhsdVlrMWZkMmhEYUVGa1RsaDNha1ZEWTFGT0xXWjVUVlJ1VG1ORWRFMW9ZVXRUZGtJdFdGY1NGM1EyVVdWaE5ESm9UR0ZwV25kaWExQnVZVzB4ZFZGbkdpSkJTRTR3UlRkRmVraGxUbGMzYmxwMlpIbFZSRXhVYURseGQzVjVZV0ppUlZabjpiNTE3MDlhOQ",
+    "title": "Analyst- MDM Data Steward",
+    "company": "HARMAN India",
+    "location": "Bengaluru, Karnataka",
+    "created": "2026-12-08T00:00:00.000Z",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "salary_source": null,
+    "salary_text": null,
+    "publisher": "LinkedIn",
+    "url": "https://in.linkedin.com/jobs/view/analyst-mdm-data-steward-at-harman-india-4497423805",
+    "query": "Data Analytics Specialist",
+    "llm_relevant": false,
+    "llm_skills": [
+      "SAP MDG",
+      "Informatica MDM",
+      "Reltio"
+    ]
+  },
+  {
+    "id": "TEVIeXZxdW12ZGU4TjBBM0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxXVkY2TUhwa1JFNWZRamRrU21SSGRsUllhamRyVlRkbVEwSlRkbUpqVTFsNFlrazRlbWxoVDI1a1pXRTNlVFF4VDFwcGRqTTRhR1ZxY0VsR1NYUkhZMFU0WlRKTE5rRkViRkYwVFZaQk16Y3RWVmcyYjFveE4zWm1ORU5vTTNSSFZsQXljRXRrZFdseFVYYzVSeTE2YUVKT1FWQkVia3g1UTB4VWJrUkNjRWRaTFhWR1dUQVNGM1EyVVdWaE5ESm9UR0ZwV25kaWExQnVZVzB4ZFZGbkdpSkJTRTR3UlRkRldWRk5RbGhPVm5RMFVWWm1ZV1Y2YmxsdGVGbFJMVkI0WTBoUjpmNWViNDIzZg",
+    "title": "Lead Analyst - Data Science",
+    "company": "Dentsu",
+    "location": "Bagalur, Karnataka",
+    "created": "2026-12-10T00:00:00.000Z",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "salary_source": null,
+    "salary_text": null,
+    "publisher": "JobLeads",
+    "url": "https://www.jobleads.com/in/job/lead-analyst-data-science--bangalore-rural--ecd20e9c142a2496db4bb66a444fcadcc",
+    "query": "Data Analytics Specialist",
+    "llm_relevant": false,
+    "llm_skills": [
+      "Databricks",
+      "Snowflake",
+      "PySpark",
+      "Tableau",
+      "Power BI",
+      "Looker"
+    ]
+  },
+  {
+    "id": "dUc3X05oQm5uY1VNLVFTc0FBQUFBQT09OkVzd0JDb3dCUVVSRVlsZGxZV3RqVGtGaVgySkRjM04xYmkwM1lYQmxUbUpCZUY5eVR6TlJhRkZJWms4eU9WcFROME5ZZWxCdWVqRlhPRFF3VFdObmVqSjJWMHRyUkRrNVpHeDJlbDlyYW5OeWVEQkpOVEUzV1c5clYzcDBPV3h2Y1RCemNWYzJUa3R1YzI1cFpEUjNSMGxzWm1wa1lqY3hiMVppTlRkMWRuaHVkWE52Ukhsd2VEUnRUamgyTldFMGJqRVNGM1EyVVdWaE5ESm9UR0ZwV25kaWExQnVZVzB4ZFZGbkdpSkJTRTR3UlRkSWVtUktRVk13YlRWMk0zTjNkMmRQVEhSRE9WWmxWbXRVUVRsUjo3YWNiOTdkNQ",
+    "title": "Senior Associate - Transaction Services Data Analytics",
+    "company": "Riveron",
+    "location": "Bengaluru, Karnataka",
+    "created": "2026-12-07T00:00:00.000Z",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "salary_source": null,
+    "salary_text": null,
+    "publisher": "Jooble",
+    "url": "https://in.jooble.org/jdp/-3145131080050844712",
+    "query": "Data Analytics Specialist",
+    "llm_relevant": true,
+    "llm_skills": [
+      "Statistics",
+      "Tableau",
+      "Power BI",
+      "Hadoop",
+      "SQL",
+      "Azure",
+      "Python",
+      "Alteryx",
+      "D3.js",
+      "R",
+      "SAS"
     ]
   }
 ]

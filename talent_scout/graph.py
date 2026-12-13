@@ -46,7 +46,8 @@ def build_graph(checkpointer=None, store=None):
     g.add_edge("review_plan", "search_agent")
     # The model decides: call the jobs tool again, or stop searching.
     g.add_conditional_edges("search_agent", nodes.route_after_search, ["tools", "check_results"])
-    g.add_edge("tools", "search_agent")
+    # Back to the model only if a search failed or was empty (it may retry); otherwise straight on.
+    g.add_conditional_edges("tools", nodes.route_after_tools, ["search_agent", "check_results"])
     # Decision 2: enough postings? broaden (max 2x) or fan out batches with Send.
     g.add_conditional_edges("check_results", nodes.route_after_check, ["broaden", "analyse_batch", "aggregate"])
     g.add_edge("broaden", "search_agent")

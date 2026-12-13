@@ -1,4 +1,28 @@
 {
   "request": "Data Analyst, Bangalore",
-  "pauses": []
+  "pauses": [
+    {
+      "type": "review_plan",
+      "plan": {
+        "title_variants": [
+          "Data Analyst",
+          "Business Intelligence Analyst",
+          "Analytics Analyst"
+        ],
+        "location": "Bangalore",
+        "country_code": "in",
+        "max_days_old": 30,
+        "target_postings": 150,
+        "rationale": "Bangalore is a major tech hub with high volume for Data Analysts, so standard variants and 30-day freshness will yield sufficient data."
+      },
+      "reply": {
+        "action": "edit",
+        "title_variants": [
+          "Data Analyst",
+          "Business Intelligence Analyst",
+          "Data Analytics Specialist"
+        ]
+      }
+    }
+  ]
 }

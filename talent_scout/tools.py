@@ -6,9 +6,10 @@ when the employer states it, a salary with its pay period.
 
 Design: the tool returns a *short text summary* to the model (so the context
 window stays small) while the full postings go straight into graph state via
-`Command(update=...)`. Network failures never raise into the graph: they are
-retried once, and if they still fail the model receives an error message it can
-react to (e.g. try another title).
+`Command(update=...)`. Network failures never raise into the graph: timeouts,
+5xx and per-second rate limits are retried with backoff (see fetch_jobs_page),
+and if they still fail the model receives an error message it can react to
+(e.g. try another title).
 """
 
 from __future__ import annotations

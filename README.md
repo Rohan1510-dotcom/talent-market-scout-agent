@@ -1,7 +1,7 @@
 # Talent Market Scout Agent
 
 **Live demo:** https://talent-market-scout-demo.streamlit.app/ (free tier: if it has been idle, it takes ~30 s to wake up,
-and a run takes ~1.5 minutes because of free-tier LLM rate limits)
+and a full run takes about 20-40 seconds)
 
 A human-in-the-loop agent built with **LangGraph + LangChain** that turns a hiring request
 ("Data Analyst, Bangalore") into an evidence-backed **talent market brief**: how many jobs are
@@ -29,7 +29,8 @@ graph TD
     plan_search --> review_plan["review_plan ⏸ interrupt() (optional)"]
     review_plan --> search_agent["search_agent (LLM + bound tool)"]
     search_agent -. "tool calls" .-> tools["tools: search_jobs @tool → JSearch"]
-    tools --> search_agent
+    tools -. "a search failed or was empty" .-> search_agent
+    tools -. "all searches worked" .-> check_results
     search_agent -. "done" .-> check_results
     check_results -. "too few, retries left" .-> broaden
     broaden --> search_agent
@@ -47,10 +48,10 @@ graph TD
 | `clarify` | **Pause #1.** `interrupt()` shows 1-3 targeted questions. The run resumes with `Command(resume=answers)`, answers are appended to state, and control returns to `intake` to re-assess. Max 2 rounds, then the agent proceeds with explicit assumptions (handles vague answers). |
 | `plan_search` | LLM drafts a `SearchPlan`: title variants, location, date window, target postings. |
 | `review_plan` | **Pause #2 (optional).** User approves or edits titles / location / window before any API call. |
-| `search_agent` ⇄ `tools` | The model, with `search_jobs` bound as a tool, decides which titles to search, how many pages, and whether to retry a failed query. The tool writes postings straight into state (`Command(update=...)`) and returns only a short summary to the model. |
+| `search_agent` ⇄ `tools` | The model, with `search_jobs` bound as a tool, decides which titles to search, how many pages, and whether to retry a failed query. The tool writes postings straight into state (`Command(update=...)`) and returns only a short summary to the model. Results go back to the model only if a search failed or came back empty (so it can retry); otherwise the graph moves straight on, saving an LLM call. |
 | `check_results` | **Decision #2:** counts title-matched postings. Fewer than 25 → `broaden` (max 2 retries); otherwise fan out. |
 | `broaden` | Retry 1: double the date window and add generic titles (strip seniority). Retry 2: search the whole country. Every broadening is written into the run notes. |
-| `analyse_batch` | One parallel branch per 50 postings (LangGraph `Send` API). LLM returns relevance, skills (canonical names) and work mode **per posting id**. Unknown ids are dropped; postings the model skips are re-asked once, then get a keyword fallback. |
+| `analyse_batch` | One parallel branch per 25 postings (LangGraph `Send` API). LLM returns relevance, skills (canonical names) and work mode **per posting id**. Unknown ids are dropped; postings the model skips are re-asked once, then get a keyword fallback. The model sees short ids (1, 2, 3…) mapped back in code: JSearch ids are 100+ characters, and copying them back made batches 4-5× slower. |
 | `aggregate` | Pure Python: relevant count, recency, top employers, salary median + middle 50%, disclosure share, skill frequencies (counted once per posting, variants merged). Each result becomes a **fact** with an id, sample size `n` and confidence tag. |
 | `write_brief` | LLM writes summary, insights, outlook and recommendations as a `BriefDraft`, **citing fact ids**. Code then attaches the numbers and confidence from the facts, drops insights citing non-existent facts, and assembles the final `MarketBrief`. |
 | `finalize` | Renders Markdown from the Pydantic object (template, no LLM) and saves preferences to the long-term Store. |
@@ -129,7 +130,10 @@ not represent the market). An insight citing several facts gets the **lowest** c
 - Period comes from the API's `job_salary_period`, then the salary's own sentence ("per hour", "per month", "day rate") or, if unstated, from magnitude
   using a per-currency **wage-level** scale (not an exchange rate). Values that could be a day rate or a
   weekly wage are excluded as *ambiguous* rather than guessed; implausible values are excluded.
-- Hourly × 2080, daily × 220, weekly × 52, monthly × 12 → annual. Exclusions are counted and shown in the brief.
+- Hourly × 2080, daily × 220, weekly × 52, monthly × 12 → annual.
+- A salary **band** (median + middle 50%) needs at least 5 postings that state pay (`MIN_SALARIES_FOR_BAND`).
+  With fewer, the brief lists the individual figures as anecdotal and recommends no band, because quartiles of
+  1-4 numbers describe those employers, not the market. Exclusions are counted and shown in the brief.
 - Salaries stay in the postings' local currency. If the user asks for another currency the brief says
   so instead of applying an FX rate that the postings can't back up.
 
@@ -137,7 +141,7 @@ not represent the market). An insight citing several facts gets the **lowest** c
 
 | Situation | Handling | Test |
 |---|---|---|
-| More than 200 postings | Up to 300 analysed (title matches and newest first), in parallel batches of 50 via `Send` | `test_large_result_set_is_batched` |
+| More than 200 postings | Up to 300 analysed (title matches and newest first), in parallel batches of 25 via `Send` | `test_large_result_set_is_batched` |
 | Niche role / small location | Broaden at most twice (wider window + generic titles, then whole country); low confidence and a warning in the brief | `test_too_few_postings_broadens_at_most_twice` |
 | Vague request or vague answer | Up to 3 questions per round, max 2 rounds, then proceed with assumptions listed in run notes | `test_ambiguous_request_pauses_and_resumes`, `test_vague_answers_proceed_with_assumptions` |
 | Missing / inconsistent salary | Stated period → wording → magnitude; ambiguous, implausible and foreign-currency figures excluded and counted | `test_annualize_*`, `test_salary_*` |
@@ -228,10 +232,11 @@ Push the repo to GitHub, create an app at https://share.streamlit.io pointing at
 
 | Sample | Pauses | Result |
 |---|---|---|
-| `data_analyst_bangalore/` | none (clear request) | 54 relevant postings from 50 employers, outlook Competitive. Lead skills: SQL 50%, Power BI 39%, Python 37%. Only 3 postings state pay, so the INR 825,000-905,000 band is tagged Low |
+| `data_analyst_bangalore/` | no clarifying questions (clear request); plan approved | 64 relevant postings from 56 employers, outlook Competitive. Lead skills: SQL 59%, Power BI 47%, Python 42%. Only 3 postings state pay, so no band is recommended and the 3 figures are listed as anecdotal |
 | `engineer_texas/` | clarify ("Which kind of engineer?", "Which city in Texas?") → *Software*, *Austin*; then plan approval | 51 relevant postings from 38 employers, median USD 165,625 (middle 50% USD 137,538-194,250) from 14 stated salaries (Medium), Java in 41% of postings, outlook Competitive |
 
-Each run took about 90 seconds and 8-11 jobs-API requests.
+The samples were generated before a speed-up; a run now takes about 20-40 seconds and 8-11 jobs-API requests
+(cached searches cost none).
 
 ## Project layout
 
@@ -257,16 +262,17 @@ tests/          offline tests
   requirements section (2,500 characters). Skills mentioned elsewhere can be missed; shares are lower bounds.
 - **Demand, not supply.** Postings measure employer demand. The hiring outlook is inferred from demand
   signals (volume, freshness, number of employers, skill specialisation, pay), not from candidate data.
-- **Salary disclosure varies by country.** In the samples 27% of Austin postings state pay but only 6% of
-  Bangalore postings do, so the Indian band rests on 3 figures. The confidence tag and disclosure share make
+- **Salary disclosure varies by country.** In the samples 27% of Austin postings state pay but only 5% of
+  Bangalore postings do (3 of 64), so no Bangalore band is recommended. The confidence tag and disclosure share make
   this visible. The text parser is regex-based: unusual phrasings are missed (counted as "none"), never guessed.
 - **Duplicate detection is heuristic.** Identical title + company + location is treated as one job, which
   can merge genuinely separate openings at large employers (undercounting volume slightly).
 - **No currency conversion**: figures stay in the local currency by design.
-- **Free-tier limits.** Gemini's free tier allows only a few requests per minute; a client-side rate limiter
-  and retries absorb this, so a run takes ~1.5 minutes. JSearch's 200 requests/month are protected by the
+- **Free-tier limits.** Gemini's free tier allows only a limited number of requests per minute. A token-bucket
+  limiter lets a run's first 6 calls go out at once, then paces at 10/minute, and retries absorb any 429. Very
+  large runs (300 postings = 12 batches) are therefore paced and take longer. JSearch's 200 requests/month are protected by the
   cache and per-run cap, but the planner can phrase titles/locations differently between runs ("Austin, Texas"
   vs "Austin, TX"), which misses the cache.
 - **Title-based search.** JSearch matches the query against the whole posting, so a few off-role jobs come
-  back; the per-posting LLM relevance check filters them (e.g. 54 of 80 kept in Bangalore).
+  back; the per-posting LLM relevance check filters them (e.g. 64 of 88 kept in Bangalore).
 - **In-memory checkpoints.** A paused run survives page reloads (UI) but not a server restart.

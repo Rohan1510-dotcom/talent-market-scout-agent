@@ -20,7 +20,7 @@ from langgraph.types import Send, interrupt
 from . import prompts
 from .analysis import LEVELS, canonical_skill, compute_stats, fallback_outlook, scan_skills, title_matches
 from .config import (SUPPORTED_COUNTRIES, BATCH_SIZE, MAX_CLARIFY_ROUNDS, MAX_FETCH_RETRIES, MAX_POSTINGS_ANALYSED,
-                     MAX_SEARCH_TURNS, MIN_RELEVANT_POSTINGS, get_llm)
+                     MAX_SEARCH_TURNS, MIN_RELEVANT_POSTINGS, MIN_SALARIES_FOR_BAND, get_llm)
 from .memory import load_preferences, save_preferences
 from .render import render_markdown
 from .schemas import (QA, BatchExtraction, BriefDraft, HiringOutlook, Insight, IntakeAssessment, MarketBrief,
@@ -247,6 +247,20 @@ def route_after_search(state: ScoutState) -> str:
     return "tools" if getattr(last, "tool_calls", None) else "check_results"
 
 
+def route_after_tools(state: ScoutState) -> str:
+    """Hand the results back to the model only if a search failed or came back empty,
+    so it can retry with another title. If every search worked there is nothing for
+    the model to decide, and skipping that call saves a few seconds per run."""
+    tool_results = []
+    for msg in reversed(state["messages"]):
+        if msg.type != "tool":
+            break
+        tool_results.append(msg.content)
+    if any(r.startswith("ERROR") or r.startswith("Fetched 0 ") for r in tool_results):
+        return "search_agent"
+    return "check_results"
+
+
 # --------------------------------------------------------------------------- #
 # Routing decision #2: enough postings?
 # --------------------------------------------------------------------------- #
@@ -336,13 +350,24 @@ def broaden(state: ScoutState) -> dict:
 # 4. Parallel batch analysis + deterministic aggregation
 # --------------------------------------------------------------------------- #
 def _extract(postings: list[dict], role: str) -> dict[str, dict]:
-    """One LLM call over a list of postings -> {posting_id: extraction}. Invented ids are dropped."""
-    ids = {p["id"] for p in postings}
-    payload = [{"posting_id": p["id"], "title": p["title"], "company": p["company"],
-                "location": p["location"], "description": p["description"]} for p in postings]
+    """One LLM call over a list of postings -> {posting_id: extraction}. Invented ids are dropped.
+
+    The model sees short ids ("1", "2", ...) instead of the API's job ids. JSearch ids are
+    100+ characters, and copying them back made up most of the model's output: output
+    length drives latency, and long ids were sometimes mis-copied (= skipped postings).
+    """
+    short_to_real = {str(i): p["id"] for i, p in enumerate(postings, 1)}
+    payload = [{"posting_id": short, "title": p["title"], "company": p["company"],
+                "location": p["location"], "description": p["description"]}
+               for short, p in zip(short_to_real, postings)]
     result: BatchExtraction = structured_call(BatchExtraction, prompts.ANALYSE_SYSTEM.format(role=role),
                                               json.dumps(payload, ensure_ascii=False))
-    return {e.posting_id: e.model_dump() for e in result.postings if e.posting_id in ids}
+    out = {}
+    for e in result.postings:
+        real = short_to_real.get(e.posting_id.strip())
+        if real:
+            out[real] = {**e.model_dump(), "posting_id": real}
+    return out
 
 
 def analyse_batch(inp: BatchInput) -> dict:
@@ -429,12 +454,18 @@ def write_brief(state: ScoutState) -> dict:
 
     sal = stats.get("salary")
     band = SalaryBand(currency=sal["currency"], p25=sal["p25"], median=sal["median"], p75=sal["p75"],
-                      based_on_postings=sal["n"]) if sal else None
+                      based_on_postings=sal["n"]) if sal and sal.get("band_ok", True) else None
     if band:
         salary_note = (f"Advertise {sal['currency']} {sal['p25']:,}-{sal['p75']:,} (middle 50% of {sal['n']} disclosed "
                        f"salaries); go above the median {sal['currency']} {sal['median']:,} to stand out.")
+    elif sal:
+        figures = ", ".join(f"{sal['currency']} {v:,}" for v in sal.get("values", []))
+        verb = "states" if sal["n"] == 1 else "state"
+        salary_note = (f"No band recommended: only {sal['n']} of {stats['relevant_postings']} relevant postings {verb} pay "
+                       f"({figures} a year), too few to represent the market (a band needs {MIN_SALARIES_FOR_BAND}). "
+                       f"Treat {'it' if sal['n'] == 1 else 'these'} as anecdotal and benchmark with the client's own data.")
     else:
-        salary_note = "Not enough disclosed salaries to recommend a band; benchmark with the client's own data."
+        salary_note = "No relevant posting states pay, so no band can be recommended; benchmark with the client's own data."
 
     top_titles = stats.get("top_titles") or [{"title": state["role"]}]
     if draft:
@@ -444,7 +475,7 @@ def write_brief(state: ScoutState) -> dict:
         rating, reason = fallback_outlook(stats)
         outlook = HiringOutlook(rating=rating, reason=reason)
         summary = (f"{stats['relevant_postings']} relevant {state['role']} postings were found for {location}. "
-                   + (f"Disclosed pay has a median of {sal['currency']} {sal['median']:,} per year. " if sal else "")
+                   + (f"Disclosed pay has a median of {sal['currency']} {sal['median']:,} per year. " if band else "")
                    + (f"Most-requested skills: {', '.join(s.skill for s in top_skills[:3])}." if top_skills else ""))
         title = top_titles[0]["title"]
 
